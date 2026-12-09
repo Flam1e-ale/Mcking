@@ -1,6 +1,6 @@
-using McKing.Persistence.Entities;
-using McKing.Persistence.Enums;
-using McKing.Persistence.ReadModels;
+using McKing.Application.Entities;
+using McKing.Application.Enums;
+using McKing.Application.ReadModels;
 
 namespace McKing.Application;
 

@@ -1,6 +1,6 @@
-using McKing.Persistence.Enums;
+using McKing.Application.Enums;
 
-namespace McKing.Persistence.ReadModels;
+namespace McKing.Application.ReadModels;
 
 /// <summary>Proyección liviana de un pedido para la pantalla del cliente.</summary>
 public class PedidoPantalla

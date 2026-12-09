@@ -1,6 +1,6 @@
-using McKing.Persistence.Entities;
+using McKing.Application.Entities;
 
-namespace McKing.Persistence.ReadModels;
+namespace McKing.Application.ReadModels;
 
 /// <summary>Pedido con todas sus partes: items, pago e historial de estados.</summary>
 public class PedidoDetalle

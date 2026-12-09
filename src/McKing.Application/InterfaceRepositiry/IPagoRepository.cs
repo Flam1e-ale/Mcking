@@ -1,4 +1,4 @@
-using McKing.Persistence.Entities;
+using McKing.Application.Entities;
 
 namespace McKing.Application;
 
