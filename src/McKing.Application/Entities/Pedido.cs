@@ -1,6 +1,6 @@
-using McKing.Persistence.Enums;
+using McKing.Application.Enums;
 
-namespace McKing.Persistence.Entities;
+namespace McKing.Application.Entities;
 
 public class Pedido
 {

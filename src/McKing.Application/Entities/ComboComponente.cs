@@ -1,4 +1,4 @@
-namespace McKing.Persistence.Entities;
+namespace McKing.Application.Entities;
 
 public class ComboComponente
 {

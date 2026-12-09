@@ -1,4 +1,4 @@
-namespace McKing.Persistence.Enums;
+namespace McKing.Application.Enums;
 
 /// <summary>Estados por los que pasa un pedido desde que se toma hasta que se entrega.</summary>
 public enum EstadoPedido

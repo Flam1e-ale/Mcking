@@ -1,4 +1,4 @@
-namespace McKing.Persistence.Enums;
+namespace McKing.Application.Enums;
 
 public enum MedioPago
 {
