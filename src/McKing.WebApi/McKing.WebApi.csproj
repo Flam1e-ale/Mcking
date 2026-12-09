@@ -15,6 +15,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\McKing.Persistence\McKing.Persistence.csproj" />
+    <ProjectReference Include="..\McKing.Application\McKing.Application.csproj" />
   </ItemGroup>
 
 </Project>

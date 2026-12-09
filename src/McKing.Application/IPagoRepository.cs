@@ -1,6 +1,6 @@
 using McKing.Persistence.Entities;
 
-namespace McKing.Persistence.Repositories;
+namespace McKing.Application;
 
 public interface IPagoRepository
 {

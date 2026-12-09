@@ -2,7 +2,7 @@ using McKing.Persistence.Entities;
 using McKing.Persistence.Enums;
 using McKing.Persistence.ReadModels;
 
-namespace McKing.Persistence.Repositories;
+namespace McKing.Application;
 
 public interface IPedidoRepository
 {
