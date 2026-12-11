@@ -1,4 +1,6 @@
 using Dapper;
+using McKing.Application;
+using McKing.Application.Repositories;
 using McKing.Persistence.Connection;
 using McKing.Persistence.Repositories;
 using Microsoft.Extensions.DependencyInjection;

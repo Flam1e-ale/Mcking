@@ -1,7 +1,8 @@
 using Dapper;
 using McKing.Persistence.Connection;
-using McKing.Persistence.Entities;
-using McKing.Persistence.Enums;
+using McKing.Application.Entities;
+using McKing.Application.Enums;
+using McKing.Application;
 
 namespace McKing.Persistence.Repositories;
 
