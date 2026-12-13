@@ -46,8 +46,8 @@ app.MapGet("/", () => Results.Redirect("/swagger")).ExcludeFromDescription();
 
 // TODO: mapear los grupos de endpoints (ver README, sección 9). Ejemplo:
 app.MapMenuEndpoints();
-// app.MapPedidosEndpoints();
+app.MapPedidosEndpoints();
 app.MapCocinaEndpoints();
-// app.MapPantallaEndpoints();
+app.MapPantallaEndPoints();
 
 app.Run();
