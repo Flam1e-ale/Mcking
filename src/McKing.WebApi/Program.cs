@@ -16,24 +16,8 @@ builder.Services.ConfigureHttpJsonOptions(o => o.SerializerOptions.Converters.Ad
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
-//errores de validacion (400), inexistentes (404) y conflictos (409)
-app.Use(async (context, next) =>
-{
-    try
-    {
-        await next();
-    }
-    catch (AppException ex)
-    {
-        context.Response.StatusCode = ex.StatusCode;
-        await context.Response.WriteAsJsonAsync(new { error = ex.Message });
-    }
-    catch (BadHttpRequestException ex) when (ex.StatusCode == 400)
-    {
-        context.Response.StatusCode = StatusCodes.Status400BadRequest;
-        await context.Response.WriteAsJsonAsync(new { error = "El formato del cuerpo de la solicitud no es válido." });
-    }
-});
+
+
 
 app.MapOpenApi();
 app.UseSwaggerUI(options =>

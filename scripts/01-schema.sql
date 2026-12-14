@@ -6,9 +6,9 @@
 
 SET NAMES utf8mb4;
 
-DROP DATABASE IF EXISTS mcking;
-CREATE DATABASE mcking CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE mcking;
+DROP DATABASE IF EXISTS 5to_mcking;
+CREATE DATABASE 5to_mcking CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE 5to_mcking;
 
 -- -----------------------------------------------------------------------------
 -- Menú

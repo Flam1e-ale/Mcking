@@ -6,10 +6,9 @@ using McKing.Application.Enums;
 using McKing.Application.Entities;
 
 namespace McKing.Application.Service;
-
-    public sealed class PedidoService:IPedidoService
-    {
-         private readonly IPedidoRepository pedidos;
+public sealed class PedidoService : IPedidoService
+{
+    private readonly IPedidoRepository pedidos;
     private readonly IProductoRepository productos;
     private readonly IPagoRepository pagos;
 
@@ -20,7 +19,7 @@ namespace McKing.Application.Service;
         this.pagos = pagos;
     }
     public PedidoCreadoResponseDTO Crear(CrearPedidoRequestDTO request)
-    {   
+    {
         //RN1
         if (request.Items is null || request.Items.Count == 0)
             throw AppException.Validacion("El pedido debe tener al menos un producto.");
@@ -41,7 +40,7 @@ namespace McKing.Application.Service;
                 throw AppException.Validacion("Indique el tipo de consumo: Salon o ParaLlevar.");
             tipoConsumo = request.TipoConsumo.Value;
         }
-         var ids = request.Items.Select(i => i.ProductoId).Distinct().ToList();
+        var ids = request.Items.Select(i => i.ProductoId).Distinct().ToList();
         var catalogo = productos.ObtenerPorIds(ids).ToDictionary(p => p.Id);
 
         var items = new List<PedidoItem>();
@@ -50,14 +49,14 @@ namespace McKing.Application.Service;
         foreach (var linea in request.Items)
         {
             //RN2
-         if (!catalogo.TryGetValue(linea.ProductoId, out var producto))
+            if (!catalogo.TryGetValue(linea.ProductoId, out var producto))
                 throw AppException.Validacion($"El producto con id {linea.ProductoId} no existe en el menú.");
             if (!producto.Disponible)
                 throw AppException.Validacion($"El producto '{producto.Nombre}' no está disponible por falta de stock.");
-                var precioUnitario = producto.Precio;//RN3
-                var subtotal = linea.Cantidad * precioUnitario;
-                total += subtotal;
-                var observacion = string.IsNullOrWhiteSpace(linea.Observaciones) ? null : linea.Observaciones.Trim();
+            var precioUnitario = producto.Precio;//RN3
+            var subtotal = linea.Cantidad * precioUnitario;
+            total += subtotal;
+            var observacion = string.IsNullOrWhiteSpace(linea.Observaciones) ? null : linea.Observaciones.Trim();
 
             items.Add(new PedidoItem
             {
@@ -104,7 +103,7 @@ namespace McKing.Application.Service;
     }
     public IReadOnlyList<PedidoResumenResponseDTO> Listar(EstadoPedido? estado) =>
         pedidos.ListarDelDia(estado).Select(MapearResumen).ToList();
-        public PedidoDetalleResponseDto ObtenerDetalle(long id)
+    public PedidoDetalleResponseDto ObtenerDetalle(long id)
     {
         var detalle = pedidos.ObtenerDetalle(id)
             ?? throw AppException.NoExiste($"No existe un pedido con id {id}.");
@@ -145,11 +144,11 @@ namespace McKing.Application.Service;
         };
     }
 
-     public PagoResultResponseDto RegistrarPago(long id, PagoRequestDTO request)
+    public PagoResultResponseDto RegistrarPago(long id, PagoRequestDTO request)
     {
         var pedido = RequerirPedido(id);
-            //RN7
-         if (pedido.Estado != EstadoPedido.PendientePago)
+        //RN7
+        if (pedido.Estado != EstadoPedido.PendientePago)
             throw AppException.Conflicto(
                 $"El pedido no está pendiente de pago (estado actual: '{pedido.Estado}'). El pago se registra una sola vez.");
         //Rn8
@@ -179,7 +178,7 @@ namespace McKing.Application.Service;
             Vuelto = vuelto
         };
         //RN13
-         if (!pagos.Registrar(pago))
+        if (!pagos.Registrar(pago))
             throw AppException.Conflicto("El pedido cambió de estado mientras se procesaba el pago. Reconsulte el estado e intente nuevamente.");
 
         return new PagoResultResponseDto
@@ -193,7 +192,7 @@ namespace McKing.Application.Service;
             Vuelto = vuelto
         };
     }
-     public PedidoResumenResponseDTO TomarEnPreparacion(long id) => Transicionar(id, EstadoPedido.EnPreparacion);
+    public PedidoResumenResponseDTO TomarEnPreparacion(long id) => Transicionar(id, EstadoPedido.EnPreparacion);
 
     public PedidoResumenResponseDTO MarcarListo(long id) => Transicionar(id, EstadoPedido.Listo);
 
@@ -214,8 +213,8 @@ namespace McKing.Application.Service;
 
     }
 
-     private Pedido RequerirPedido(long id) =>
-        pedidos.ObtenerPorId(id) ?? throw AppException.NoExiste($"No existe un pedido con id {id}.");
+    private Pedido RequerirPedido(long id) =>
+       pedidos.ObtenerPorId(id) ?? throw AppException.NoExiste($"No existe un pedido con id {id}.");
 
     private static PedidoResumenResponseDTO MapearResumen(Pedido p) =>
         new()

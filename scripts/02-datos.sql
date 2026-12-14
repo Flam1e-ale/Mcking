@@ -8,7 +8,7 @@
 -- =============================================================================
 
 SET NAMES utf8mb4;
-USE mcking;
+USE 5to_mcking;
 
 SET @hoy  = CURDATE();
 SET @ayer = CURDATE() - INTERVAL 1 DAY;
