@@ -14,6 +14,7 @@ namespace McKing.Application.DTOs;
     public long Id { get; set; }
     public int NumeroRetiro { get; set; }
     public EstadoPedido Estado { get; set; }
+    //post api pedido
     public CanalVenta Canal { get; set; }
     public TipoConsumo TipoConsumo { get; set; }
     public string? NombreCliente { get; set; }
